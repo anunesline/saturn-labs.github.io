@@ -1,17 +1,21 @@
-Saturn Labs
+# Saturn Labs
 
-Automação | Processos | Inteligência
+**Sistemas que transformam caos em controle:** sites, atendimento, inteligência artificial e aplicativos.
 
-Sistemas de alta performance projetados para escalar operações e eliminar gargalos. Transformamos complexidade em fluxos digitais eficientes e inteligentes.
+Conheça o site: https://anunesline.github.io/saturn-labs.github.io/
 
-Expertise
-Performance: Otimização de arquitetura e entrega de conteúdo.
+## Produtos
 
-Dados: Estruturação de bancos de dados (MongoDB) focada em escalabilidade.
+- **LUMA**: sites, páginas de venda e lojas. A primeira foi a da [MM Distribuidora](https://www.mmdistribuidora.com.br), de Pinhais, no Paraná.
+- **ORION**: menu inteligente no WhatsApp, que organiza as mensagens e encaminha cada cliente.
+- **ARIA**: assistente com inteligência artificial, que conversa de forma natural, entende o que o cliente precisa e ajuda a agendar.
+- **Orbit**: aplicativo para cuidar do dinheiro e da rotina, sozinho ou a dois. Em uso.
+- **Consultoria**: escolha, conexão e implantação da tecnologia certa para cada processo.
 
-Automação: Integração de agentes inteligentes e fluxos de trabalho.
+Valores sob consulta.
 
-Cases Recentes
-MM Distribuidora: Reestruturação completa de banco de dados e implementação de CDN para otimização de carga de imagens, resultando em uma experiência de usuário de alta performance.
+## Contato
 
-Construindo o futuro da eficiência operacional.
+saturnlabstech@gmail.com
+
+Saturn Labs, Curitiba, Paraná
