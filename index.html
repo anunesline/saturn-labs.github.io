@@ -31,6 +31,11 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero,.end{position:relative;z-index:12;padding:0 max(6vw,20px);display:grid;gap:22px;align-content:center;justify-items:start;min-height:100svh}
 .hero p{font-size:19px;color:#e6dbff;max-width:27em}
 .hero h1{max-width:12em}
+.saga{position:relative;z-index:12;padding:60px max(6vw,20px);display:grid;align-content:center;justify-items:center}
+.saga div{display:grid;gap:16px;max-width:34em}
+:root:not(.gira) .saga div{background:#0e0620;border-radius:22px;padding:28px}
+.saga h2{font-size:clamp(26px,3.4vw,44px)}
+.saga p{color:#e6dbff}
 .end{justify-items:center;text-align:center}
 .end h2{font-size:clamp(28px,3.8vw,48px);max-width:17em}
 .end p{max-width:32em;color:#e6dbff}
@@ -79,6 +84,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .gira .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .gira .hero,.gira .end{position:absolute;inset:0;min-height:0}
 .gira .end{align-content:start;padding-top:17svh}
+.gira .saga{position:absolute;inset:0;padding-block:72px 24px;justify-items:end}.gira .saga div{width:min(46vw,34em)}
 .gira .card{position:absolute;left:0;top:0;margin:0;transform-origin:50% 50%;cursor:pointer}
 .gira .moon{display:block}
 .aberta{overflow:hidden}.aberta header{background:var(--topo)}
@@ -88,6 +94,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
  .logo{font-size:15px}
  .hero p{font-size:17px}
  .gira .hero{align-content:start;padding-top:14svh}
+ .gira .saga{align-content:start;justify-items:start;padding-top:max(84px,13svh)}.gira .saga div{width:auto;gap:12px}.saga p{font-size:15.5px;line-height:1.45}
  .card{grid-template-columns:minmax(0,1fr)}
  .pic{min-height:0;height:clamp(110px,21svh,190px)}
  .pic canvas{width:130px;height:130px}
@@ -132,6 +139,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
    <div class="txt"><p class="kind">Processos e tecnologia</p><h2>Consultoria</h2><p>Às vezes a melhor tecnologia já existe. Só precisa ser escolhida, conectada e implantada direito.</p><a class="more" href="#consultoria">Ver detalhes</a></div></article>
   <a class="moon" href="#lua-consultoria" data-c="#b48cff"><span>Consultoria</span></a>
 
+  <section class="saga"><div><h2>Por que Saturn?</h2>
+   <p>A Saturn Labs nasceu de uma pergunta: existe um planeta que cuida da agenda? A resposta levou a Saturno, ligado ao tempo, à disciplina e à organização.</p>
+   <p>É isso que a gente leva para cada empresa: sistemas que transformam caos em controle. O Labs vem de laboratório, porque cada solução é pensada e testada antes de entrar na rotina.</p>
+   <p>Em volta de Saturno giram os nossos produtos, e cada nome tem um motivo. A LUMA é a luz que recebe quem chega. O ORION é a constelação que guia. A ARIA controla o caos. E o Orbit mantém tudo girando no lugar certo.</p></div></section>
   <section class="end"><h2>Tem um processo travando o seu negócio?</h2><p>Conte o que está acontecendo. A conversa começa pelo problema, e a tecnologia vem depois.</p>
    <a class="mail" href="mailto:saturnlabstech@gmail.com">saturnlabstech@gmail.com</a><small>© 2026 Saturn Labs, Curitiba, Paraná</small></section>
  </div>
@@ -243,8 +254,8 @@ void main(){
 <script>
 {
 const $=q=>document.querySelector(q),root=document.documentElement;
-const cards=[...document.querySelectorAll('.card')],moons=[...document.querySelectorAll('.moon')],pages=[...document.querySelectorAll('.page')],hero=$('.hero'),end=$('.end'),track=$('#track'),cv=$('#saturn'),st=$('#stars');
-const N=cards.length,STEP=Math.PI*2/N,LAST=N+1,D=7,ids=pages.map(p=>p.dataset.page);
+const cards=[...document.querySelectorAll('.card')],moons=[...document.querySelectorAll('.moon')],pages=[...document.querySelectorAll('.page')],hero=$('.hero'),end=$('.end'),saga=$('.saga'),track=$('#track'),cv=$('#saturn'),st=$('#stars');
+const N=cards.length,STEP=Math.PI*2/N,S=N+1,LAST=N+2,D=7,ids=pages.map(p=>p.dataset.page);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mix=(a,b,k)=>a+(b-a)*k,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 if(!calm)root.classList.add('gira');
@@ -283,7 +294,8 @@ const view=t=>{const m=W<700,
  a=m?[W*.6,H*.76,W*.27,.36,.3]:[W*.73,H*.53,Math.min(W*.135,H*.27),.36,.3],
  b=m?[W*.5,H*.21,Math.min(W*.25,H*.13),.36,.1]:[W*.5,H*.29,Math.min(H*.2,W*.15),.36,.1],
  c=m?[W*.5,H*.86,W*.36,.3,.22]:[W*.5,H*1,Math.min(W*.2,H*.42),.26,.16],
- k=ss(0,1,t),j=ss(N,LAST,t);return a.map((v,i)=>mix(mix(v,b[i],k),c[i],j))};
+ d=m?[W*.5,H*.97,Math.min(W*.3,H*.16),.32,-.2]:[W*.23,H*.54,Math.min(W*.1,H*.24),.36,-.24],
+ k=ss(0,1,t),l=ss(N,S,t),j=ss(S,LAST,t);return a.map((v,i)=>mix(mix(mix(v,b[i],k),d[i],l),c[i],j))};
 const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible'};
 const frame=now=>{
  const dt=Math.min(now-last,100);last=now;slow=slow*.95+dt*.05;if(slow>30&&now>2500&&q>.55){q*=.8;slow=16;size()}
@@ -295,8 +307,8 @@ const frame=now=>{
  if(calm)return;
  if(t!==shown||dirty){shown=t;dirty=false;
   st.style.transform=`translate(${-t*W*.03}px,${-t*H*.03}px)`;
-  show(hero,1-ss(.1,.5,t));show(end,ss(LAST-.45,LAST-.08,t));
-  const all=ss(.12,.55,t)*(1-ss(LAST-.75,LAST-.3,t)),c=Math.cos(tilt),s=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll),m=W<700;
+  show(hero,1-ss(.1,.5,t));show(saga,ss(S-.45,S-.08,t)*(1-ss(S+.1,S+.5,t)));show(end,ss(LAST-.45,LAST-.08,t));
+  const all=ss(.12,.55,t)*(1-ss(S-.75,S-.3,t)),c=Math.cos(tilt),s=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll),m=W<700;
   const RC=m?2.03:2.6,Y0=H*(m?.63:.66);
   cards.forEach((e,n)=>{const a=(n+1-t)*STEP,x=RC*Math.sin(a),z=RC*Math.cos(a),vy=-z*s,vz=z*c,k=D/(D-vz),front=ss(.86,1,Math.cos(a));
    const sx=cx+(x*cr-vy*sr)*k*R,sy=cy-(x*sr+vy*cr)*k*R,w=e.offsetWidth,h=e.offsetHeight,open=ss(.15,.95,front);
